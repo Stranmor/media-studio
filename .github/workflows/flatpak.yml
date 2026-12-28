@@ -35,8 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          persist-credentials: false
           ref: ${{ inputs.checkout_ref || github.sha }}
       - name: Verify exact source checkout
         shell: bash
@@ -95,8 +96,9 @@ jobs:
             fi
           fi
           test -s /etc/machine-id
-      - uses: actions/checkout@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          persist-credentials: false
           ref: ${{ inputs.checkout_ref || github.sha }}
       - name: Verify exact source checkout
         shell: bash
@@ -110,7 +112,7 @@ jobs:
           set -eu
           flatpak --version
           flatpak-builder --version
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@master
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # master
         with:
           bundle: ${{ matrix.bundle }}
           manifest-path: ${{ matrix.manifest_path }}
@@ -154,7 +156,7 @@ jobs:
           cp "$proof_dir/receipt.txt" "$proof_dir/job.log" "$proof_dir/output.mp4" "$proof_dir/output.sha256" "$proof_dir/source-sha.txt" "flatpak-proof/$KIND/"
       - name: Upload conversion receipt
         if: success()
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: media-studio-flatpak-smoke-${{ matrix.kind }}-${{ github.run_id }}
           path: flatpak-proof/${{ matrix.kind }}
@@ -172,7 +174,7 @@ jobs:
           printf '%s\n' "$CHECKOUT_REF" > "flatpak-release/${{ matrix.bundle }}.source-sha"
       - name: Publish release bundle artifact
         if: success() && inputs.publish_bundle
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: media-studio-flatpak-${{ matrix.kind }}
           path: flatpak-release/*

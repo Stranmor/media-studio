@@ -25,7 +25,7 @@ jobs:
       release_ref: ${{ steps.resolve.outputs.release_ref }}
       release_sha: ${{ steps.resolve.outputs.release_sha }}
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
@@ -63,7 +63,7 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ needs.source.outputs.release_sha }}
           persist-credentials: false
@@ -74,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD)" = "$RELEASE_SHA"
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - name: Verify Arch release source identity
         env:
           EXPECTED_SHA: ${{ needs.source.outputs.release_sha }}
@@ -102,7 +102,7 @@ jobs:
           (cd release-assets/stage && sha256sum "${binary}") > "release-assets/${binary}.sha256"
           printf '%s\n' "$RELEASE_SHA" > "release-assets/${binary}.source-sha"
           cp "release-assets/stage/${binary}" release-assets/
-      - uses: actions/upload-artifact@main
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: media-studio-${{ matrix.arch }}
           path: release-assets/*
@@ -141,7 +141,7 @@ jobs:
               exit 1
             fi
           done
-      - uses: actions/checkout@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ needs.source.outputs.release_sha }}
           persist-credentials: false
@@ -152,42 +152,42 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD)" = "$RELEASE_SHA"
-      - uses: actions/download-artifact@main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release-assets
           pattern: media-studio-x86_64
           merge-multiple: true
-      - uses: actions/download-artifact@main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release-assets
           pattern: media-studio-aarch64
           merge-multiple: true
-      - uses: actions/download-artifact@main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release-assets
           pattern: media-studio-flatpak-sandbox
           merge-multiple: true
-      - uses: actions/download-artifact@main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release-assets
           pattern: media-studio-flatpak-host-integration
           merge-multiple: true
-      - uses: actions/download-artifact@main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release-gates/hardware-vaapi
           pattern: media-studio-hardware-vaapi
           merge-multiple: true
-      - uses: actions/download-artifact@main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release-gates/hardware-nvenc
           pattern: media-studio-hardware-nvenc
           merge-multiple: true
-      - uses: actions/download-artifact@main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release-gates/flatpak-sandbox
           pattern: media-studio-flatpak-smoke-sandbox-*
           merge-multiple: true
-      - uses: actions/download-artifact@main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release-gates/flatpak-host-integration
           pattern: media-studio-flatpak-smoke-host-integration-*
@@ -220,7 +220,7 @@ jobs:
         shell: bash
         run: mkdir -p sbom
       - name: Generate SPDX release SBOM
-        uses: anchore/sbom-action@main
+        uses: anchore/sbom-action@45cd543baec035bfeba1c6ab403994d16ead935b # main
         with:
           path: release-assets
           format: spdx-json
@@ -255,7 +255,7 @@ jobs:
           (cd release-assets && sha256sum --check release-assets.sha256)
       - name: Generate SLSA provenance attestation
         id: provenance
-        uses: actions/attest@main
+        uses: actions/attest@8328c6e79c9e5a3aad215ba0398509307198c365 # main
         with:
           subject-checksums: release-assets/release-assets.sha256
           show-summary: true
@@ -269,7 +269,7 @@ jobs:
           install -Dm644 "$BUNDLE_PATH" release-assets/media-studio.provenance.json
       - name: Generate SPDX SBOM attestation
         id: sbom_attestation
-        uses: actions/attest@main
+        uses: actions/attest@8328c6e79c9e5a3aad215ba0398509307198c365 # main
         with:
           subject-checksums: release-assets/build-subjects.sha256
           sbom-path: release-assets/media-studio.spdx.json
@@ -282,7 +282,7 @@ jobs:
           set -euo pipefail
           test -s "$BUNDLE_PATH"
           install -Dm644 "$BUNDLE_PATH" release-assets/media-studio.sbom.attestation.json
-      - uses: softprops/action-gh-release@master
+      - uses: softprops/action-gh-release@68548d16fef1848a358cdd0ebde4a2d4e623b261 # master
         with:
           tag_name: ${{ needs.source.outputs.release_tag }}
           files: |
@@ -337,7 +337,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ needs.source.outputs.release_sha }}
           persist-credentials: false

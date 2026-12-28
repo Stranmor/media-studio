@@ -38,8 +38,9 @@ jobs:
           - backend: nvenc
             vaapi_device: ''
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          persist-credentials: false
           ref: ${{ inputs.checkout_ref || github.sha }}
       - name: Verify exact source checkout
         shell: bash
@@ -71,7 +72,7 @@ jobs:
           printf '%s\n' "$CHECKOUT_REF" > "$MEDIA_STUDIO_PROOF_DIR/source-sha.txt"
       - name: Upload hardware receipt
         if: success()
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: media-studio-hardware-${{ matrix.backend }}
           path: ${{ runner.temp }}/media-studio-${{ matrix.backend }}
